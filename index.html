@@ -254,6 +254,7 @@
           padding-right: 180px;
           z-index: 10;
           box-sizing: border-box;
+          overflow: hidden;
         }
 
         .hero-title {
@@ -263,12 +264,12 @@
           font-weight: 900 !important;
           line-height: 1.1;
           color: #bdbdbd;
-          margin-bottom: 12px !important;
+          margin-bottom: 8px !important;
           letter-spacing: 0.5px;
           text-transform: uppercase;
           display: block;
           max-width: 450px;
-          padding-bottom: 12px;
+          padding-bottom: 6px;
         }
 
         .hero-info-row {
@@ -292,6 +293,21 @@
           font-style: italic;
           color: #cbd5e1;
           text-transform: uppercase;
+        }
+
+        /* DESCRIÇÃO / HISTÓRIA DA MARCA NO HERO */
+        .hero-brand-desc {
+          margin-top: 8px;
+          font-size: 0.85rem;
+          line-height: 1.35;
+          color: #a0aec0;
+          max-width: 560px;
+          display: -webkit-box;
+          -webkit-line-clamp: 4;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          font-style: normal;
         }
 
         /* PAINEL DE BANDEIRAS OCOC NO HERO */
@@ -353,7 +369,7 @@
           filter: grayscale(90%);
         }
 
-.hero-ococ-flag-item.highlighted {
+        .hero-ococ-flag-item.highlighted {
           border: 2px solid var(--focus-gradient-2) !important;
           z-index: 10;
         }
@@ -1034,9 +1050,10 @@
           .vk-key { font-size: 1rem; padding: 12px 0; }
           .hero-panel { padding: 24px 40px; gap: 36px; }
           .hero-brand-logo-container { width: 280px; height: 130px; top: 30px; right: 40px; }
-          .hero-title { font-size: 3.5rem !important; margin-bottom: 20px !important; }
+          .hero-title { font-size: 3.5rem !important; margin-bottom: 14px !important; }
           .info-label { font-size: 1.1rem; }
           .info-value { font-size: 1.4rem; }
+          .hero-brand-desc { font-size: 1.1rem; max-width: 780px; margin-top: 12px; -webkit-line-clamp: 4; }
           .counter-bar { width: 1480px; height: 48px; min-height: 48px; gap: 16px; }
           .sort-dropdown { font-size: 1.3rem; padding: 8px 20px; }
           .card-counter { font-size: 1.3rem; }
@@ -1080,9 +1097,10 @@
           .vk-key { font-size: 1.3rem; padding: 16px 0; }
           .hero-panel { padding: 40px 60px; gap: 50px; }
           .hero-brand-logo-container { width: 420px; height: 180px; top: 40px; right: 60px; }
-          .hero-title { font-size: 5rem !important; margin-bottom: 30px !important; }
+          .hero-title { font-size: 5rem !important; margin-bottom: 20px !important; }
           .info-label { font-size: 1.6rem; }
           .info-value { font-size: 2rem; }
+          .hero-brand-desc { font-size: 1.55rem; max-width: 1100px; margin-top: 18px; -webkit-line-clamp: 4; }
           .counter-bar { width: 2100px; height: 68px; min-height: 68px; gap: 24px; }
           .sort-dropdown { font-size: 1.8rem; padding: 10px 28px; }
           .card-counter { font-size: 1.8rem; }
@@ -1194,6 +1212,8 @@
                     <span class="info-label">Cód. Barras:</span>
                     <span class="info-value" id="heroBarcode">-</span>
                 </div>
+
+                <p class="hero-brand-desc" id="brandDesc"></p>
             </div>
         </section>
 
@@ -1408,7 +1428,7 @@
         .toLowerCase()
         .trim()
         .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
+        .replace(/[̀-ͯ]/g, "");
 
       const code = countryCodesMap[name];
       if (code) return `https://flagcdn.com/w40/${code}.png`;
@@ -2344,17 +2364,41 @@
       const yearVal = can.year || can.Ano || "-";
       const barcodeVal = can.barcode || can.Barcode || "-";
 
+      // Busca a descrição da marca (tenta diversos nomes de coluna comuns na planilha ou busca em latas da mesma cervejaria)
+      let descVal = can.brandDesc || can.BRAND_DESC || can.description || can.Descricao || can.descricao || can.historia || can.Historia || can.sobre || can.Sobre || "";
+      if (!descVal && (can.brewery || can.Cervejaria)) {
+        const brandKey = String(can.brewery || can.Cervejaria).toLowerCase().trim();
+        const matchWithDesc = canCatalog.find(c => {
+          const b = String(c.brewery || c.Cervejaria || "").toLowerCase().trim();
+          return b === brandKey && (c.brandDesc || c.BRAND_DESC || c.description || c.Descricao || c.descricao || c.historia || c.Historia || c.sobre || c.Sobre);
+        });
+        if (matchWithDesc) {
+          descVal = matchWithDesc.brandDesc || matchWithDesc.BRAND_DESC || matchWithDesc.description || matchWithDesc.Descricao || matchWithDesc.descricao || matchWithDesc.historia || matchWithDesc.Historia || matchWithDesc.sobre || matchWithDesc.Sobre;
+        }
+      }
+
       const heroTitle = document.getElementById("heroTitle");
       const heroCountry = document.getElementById("heroCountry");
       const heroVolume = document.getElementById("heroVolume");
       const heroYear = document.getElementById("heroYear");
       const heroBarcode = document.getElementById("heroBarcode");
+      const brandDescElem = document.getElementById("brandDesc");
 
       if (heroTitle) heroTitle.innerText = formatCapitalizedText(titleVal);
       if (heroCountry) heroCountry.innerText = formatCapitalizedText(countryVal);
       if (heroVolume) heroVolume.innerText = formatCapitalizedText(volumeVal);
       if (heroYear) heroYear.innerText = yearVal;
       if (heroBarcode) heroBarcode.innerText = barcodeVal;
+
+      if (brandDescElem) {
+        if (descVal && String(descVal).trim() !== "") {
+          brandDescElem.innerText = String(descVal).trim();
+          brandDescElem.style.display = "-webkit-box";
+        } else {
+          brandDescElem.innerText = "";
+          brandDescElem.style.display = "none";
+        }
+      }
 
       const photo1 = document.getElementById("heroPhoto1");
       const photo2 = document.getElementById("heroPhoto2");
