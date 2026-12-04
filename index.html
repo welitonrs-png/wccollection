@@ -1774,7 +1774,9 @@
         }
       };
 
-      brandContainer.appendChild(allBtn);
+ if (currentTab !== 'home') {
+        brandContainer.appendChild(allBtn);
+      }
 
       brands.forEach(b => {
         const btn = document.createElement("button");
