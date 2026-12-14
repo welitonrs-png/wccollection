@@ -1172,7 +1172,7 @@
             <button class="brand-btn" onclick="setThemeScheme('green')" tabindex="0">🟢 VERDE ESCURO BRILHANTE</button>
             <button class="brand-btn" onclick="setThemeScheme('blue')" tabindex="0">🔵 AZUL METÁLICO</button>
             <button class="brand-btn" onclick="setThemeScheme('red')" tabindex="0">🔴 VERMELHO RUBI</button>
-            <button class="brand-btn" onclick="setThemeScheme('google')" tabindex="0">🟡 GOOGLE</button>
+            <button class="brand-btn" onclick="setThemeScheme('yellow')" tabindex="0">🟡 AMARELO</button>
         </div>
     </nav>
 
@@ -1283,11 +1283,11 @@
     const vkKeys = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z','1','2','3','4','5','6','7','8','9','0','ESPAÇO','DEL','LIMPAR'];
 
     const colorThemes = {
-      orange: { g1: '#ffe066', g2: '#f39c12', g3: '#ff5500', bg: '#F19711' },
-      green:  { g1: '#76ff03', g2: '#00c853', g3: '#1b5e20', bg: '#0b6730' },
-      blue:   { g1: '#85d8ce', g2: '#3498db', g3: '#1b82e6', bg: '#2980b9' },
-      red:    { g1: '#ff9999', g2: '#e74c3c', g3: '#c0392b', bg: '#c0392b' },
-      google: { g1: '#4285F4', g2: '#34A853', g3: '#FBBC05', bg: 'linear-gradient(180deg,rgba(251, 188, 5, 1) 50%, rgba(234, 67, 53, 1) 50%)' }
+      orange: { g1: '#ffe066', g2: '#f39c12', g3: '#ff5500', bg: 'linear-gradient(127deg,rgba(255, 224, 102, 1) 0%, rgba(243, 156, 18, 1) 30%, rgba(255, 85, 0, 1) 100%)' },
+      green:  { g1: '#76ff03', g2: '#00c853', g3: '#1b5e20', bg: 'linear-gradient(127deg,rgba(90, 199, 0, 1) 0%, rgba(0, 200, 83, 1) 30%, rgba(27, 94, 32, 1) 100%)' },
+      blue:   { g1: '#85d8ce', g2: '#3498db', g3: '#1b82e6', bg: 'linear-gradient(127deg,rgba(27, 159, 247, 1) 0%, rgba(25, 123, 189, 1) 30%, rgba(10, 66, 122, 1) 100%)' },
+      red:    { g1: '#ff9999', g2: '#e74c3c', g3: '#c0392b', bg: 'linear-gradient(127deg,rgba(227, 88, 73, 1) 0%, rgba(192, 57, 43, 1) 30%, rgba(150, 41, 29, 1) 100%)' },
+      yellow: { g1: '#4285F4', g2: '#34A853', g3: '#FBBC05', bg: 'linear-gradient(127deg,rgba(255, 219, 112, 1) 0%, rgba(247, 198, 49, 1) 30%, rgba(230, 172, 0, 1) 100%)' }
     };
 
     function setThemeScheme(themeKey) {
